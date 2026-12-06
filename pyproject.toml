@@ -8,5 +8,5 @@ dependencies = ["duckdb==2.0.1", "polars==2.1.0"]
 [dependency-groups]
 notebook = [
     "marimo==0.26.0",
-    "sqlglot==30.35.0",
+    "sqlglot==30.37.0",
 ]

@@ -38,8 +38,13 @@ def main(archived_path, new_path):
         new = json.load(stream)
     changed = list(differences(outcomes(archived), outcomes(new)))
     trial = new["one_trial"]
-    print(f"New run {new['started_utc']}: trial {trial['seconds']} s, {trial['http']['requests']} requests, "
-          f"{trial['http']['declared_get_body_bytes']:,} declared GET bytes")
+    http = trial.get("http")
+    if http:
+        print(f"New run {new['started_utc']}: trial {trial.get('seconds')} s, {http['requests']} requests, "
+              f"{http['declared_get_body_bytes']:,} declared GET bytes")
+    else:
+        print(f"New run {new['started_utc']}: trial status={trial.get('status')!r} "
+              f"({trial.get('error_class', 'no HTTP log')}: {trial.get('error', '')})")
     if changed:
         print("Outcomes differ from the archived record:")
         for line in changed:
@@ -50,4 +55,7 @@ def main(archived_path, new_path):
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:3]))
+    if len(sys.argv) != 3:
+        print("Usage: python scripts/compare_public_check.py ARCHIVED.json NEW.json", file=sys.stderr)
+        sys.exit(2)
+    sys.exit(main(sys.argv[1], sys.argv[2]))

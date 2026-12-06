@@ -16,6 +16,8 @@ On 21 November 2026, Antigravity CLI 1.5.14 (`agy`, Gemini 3.8 Flash High) revie
 
 The reviewer also suggested explanations involving Vortex decompression, predicted Zenodo throttling and interpreted the catalogue search as showing that no Vortex files exist there. The experiments provide timings, transfer counters and a bounded search. Each of those stronger claims would require different evidence. [Local measurements](../observations/lab_formats_local.json) · [Loopback measurements](../observations/lab_formats_https.json) · [Hosted checks](../observations/lab_formats_hosted.json) · Vortex discovery (`lab_formats_vortex_discovery.json`, historical source)
 
+*Correction, 6 December 2026:* In the table above, each of the 192 fresh processes (96 local, 72 HTTPS and 24 pandas-dtype workers) executed **one** workload twice (192 × 2 = 384 executions across the four workloads), not all four workloads per process. The statements above and in the section below describing production Zenodo testing as still open were superseded later in this record by the 22 November restricted-draft test ([`lab_formats_zenodo_ppds.md`](lab_formats_zenodo_ppds.md)) and the 26 November public release check ([`public_release_check.json`](../observations/public_release_check.json)). Note also that the 21 November initial review above used Antigravity CLI 1.5.14 with Gemini 3.8 Flash High, whereas the subsequent recommendations and 22 November reviews below all used Antigravity CLI 1.5.14 with Gemini 4 Neon High.
+
 ## Follow-up verdict
 
 A second `agy` session reviewed the revised claims and their numerical evidence. Its verdict was **“Accept”**, with **“Remaining material errors: None.”** This follow-up assessed the supplied corrections. It did not rerun the benchmarks.

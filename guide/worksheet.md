@@ -5,7 +5,7 @@ Copy this page into the project, fill it in, and link to the observations used f
 | Project question | Record your answer |
 |---|---|
 | Which release and audience is this for? | Dataset, version, decision date, author, users and their analysis environments |
-| What must survive a round trip? | Column naming convention (`snake_case`, unit-free), units (e.g. UCUM), coordinate/axis & polarity conventions, keys, clocks, types, missing values, zeros, binary objects and exact reference checks |
+| What must survive a round trip? | Column naming convention (`snake_case`, unit-free), units (e.g. UCUM), coordinate/axis and polarity conventions, keys, clocks, types, missing values, zeros, binary objects and exact reference checks |
 | Where will files be read? | Required versioned host and its rate limit, whether the same query must run on the host and after download, approximate total, largest and smallest file sizes, local download path, network and client constraints |
 | Which criteria decide the outcome? | Required capabilities first, then preferences in priority order and their rationale |
 
@@ -16,7 +16,7 @@ Copy this page into the project, fill it in, and link to the observations used f
 | Whole-dataset analysis or download | | | | |
 | Binary object or other project-specific task | | | | |
 
-In the last column, mark support known only from documentation as untested. Verify returned values against an exact binary reference—do not rely only on a reader succeeding without errors, as some readers silently misread encodings (such as v2 decimals). Record whether each hosted result came from the final public record without credentials or from a draft, mirror or simulation.
+In the last column, mark support known only from documentation as untested. Verify returned values against an exact binary reference; do not rely only on a reader succeeding without errors, as some readers silently misread encodings (such as `DELTA_BINARY_PACKED` on decimal or large 64-bit integer columns). Record whether each hosted result came from the final public record without credentials or from a draft, mirror or simulation.
 
 **Toolkit decision.** Record files and examples alone, adoption of an existing reader, maintenance of a domain package, or a combination. Files and examples are the default. List the operations users will perform and mark those whose error could change a scientific result. Run the [two-analyst test](toolkit-decision.md#test-each-consequential-operation-without-a-helper) on each marked operation and record each analyst's steps, answer and divergence from the reference, with a verdict per operation. Could a sentence in the guide or a few lines in the example have prevented each error? Which existing tool covers the access steps? What belongs in shared code, dataset code and the example? For a package, name the maintainer, users, supported releases and installation route. Attach one operation's input, output type, units, missing-data behavior, expected error and independent reference check. For a decision against a package, record what future evidence would justify one.
 

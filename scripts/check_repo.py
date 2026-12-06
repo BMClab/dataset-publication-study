@@ -18,17 +18,29 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "evidence/reports/lab_format_benchmark.md"
+REPO_NATIVE_EVIDENCE = {
+    "evidence/README.md",
+    "evidence/provenance.json",
+    "evidence/methods/public_release_check.py",
+    "evidence/observations/public_release_check.json",
+}
 
 
 def check_provenance():
     manifest = json.loads((ROOT / "evidence/provenance.json").read_text())
     problems = []
+    manifest_files = set()
     for entry in manifest["files"]:
+        manifest_files.add(entry["file"])
         path = ROOT / entry["file"]
         if not path.is_file():
             problems.append(f"provenance: missing {entry['file']}")
         elif hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
             problems.append(f"provenance: SHA-256 differs for {entry['file']}")
+    listed = subprocess.run(["git", "ls-files", "evidence"], cwd=ROOT, capture_output=True, text=True, check=True)
+    for rel in listed.stdout.splitlines():
+        if rel not in manifest_files and rel not in REPO_NATIVE_EVIDENCE:
+            problems.append(f"provenance: tracked evidence file not in provenance.json: {rel}")
     return problems, f"{len(manifest['files'])} provenance hashes"
 
 
@@ -51,15 +63,27 @@ def anchors(path):
     return found
 
 
+def strip_fenced_code(text):
+    kept, in_code = [], False
+    for line in text.splitlines():
+        if line.startswith("```"):
+            in_code = not in_code
+            continue
+        if not in_code:
+            kept.append(line)
+    return "\n".join(kept)
+
+
 def tracked_markdown():
     listed = subprocess.run(["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True, check=True)
-    return [ROOT / name for name in listed.stdout.split()]
+    return [ROOT / name for name in listed.stdout.splitlines() if name]
 
 
 def check_links():
     problems, count, cache = [], 0, {}
     for document in tracked_markdown():
-        for target in re.findall(r"\]\(([^)\s]+)\)", document.read_text()):
+        body = strip_fenced_code(document.read_text())
+        for target in re.findall(r"\]\(([^)\s]+)\)", body):
             if target.startswith(("http://", "https://", "mailto:")):
                 continue
             count += 1
@@ -83,9 +107,11 @@ def check_tables():
     if rendered.returncode:
         return [f"tables: renderer failed: {rendered.stderr.strip()}"], "archived tables"
     report = REPORT.read_text()
-    lines = [line for line in rendered.stdout.splitlines() if line.strip()]
-    problems = [f"tables: rendered line not in report: {line}" for line in lines if line not in report]
-    return problems, f"{len(lines)} rendered table lines"
+    blocks = [block.strip() for block in rendered.stdout.strip().split("\n\n") if block.strip()]
+    problems = [f"tables: rendered table block not found contiguously in report:\n{block}"
+                for block in blocks if block not in report]
+    line_count = sum(len(block.splitlines()) for block in blocks)
+    return problems, f"{len(blocks)} contiguous tables ({line_count} lines)"
 
 
 def main():

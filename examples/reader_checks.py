@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.12"
+# requires-python = ">=3.12,<3.15"
 # dependencies = [
 #     "duckdb==2.0.1",
 #     "marimo==0.26.0",
@@ -121,7 +121,7 @@ def _(COHORT_SQL, EXPECTED, duckdb, files, mo, perf_counter, pl):
 
     def _marimo_sql_rows():
         # The same SQL as a marimo SQL cell would run it, reading the files directly.
-        sources = {name: f"read_parquet('{path}')" for name, path in files.items()}
+        sources = {name: f"read_parquet('{str(path).replace(chr(39), chr(39) * 2)}')" for name, path in files.items()}
         result = mo.sql(COHORT_SQL.format(**sources), output=False)
         return result.rows() if hasattr(result, "rows") else result.fetchall()
 
@@ -189,33 +189,35 @@ def _(DEFAULT_SOURCE, duckdb, mo, perf_counter, pl, source_form):
     remote = source.startswith(("http://", "https://"))
 
     def _duckdb_check():
-        con = duckdb.connect()
-        if remote:
-            con.sql("CALL enable_logging('HTTP')")
-        start = perf_counter()
-        try:
-            rows = con.read_parquet(source).aggregate("count(*)").fetchall()[0][0]
-        except Exception as exc:
-            return {"reader": "DuckDB", "result": "fail", "rows": None,
-                    "seconds": round(perf_counter() - start, 2), "detail": f"{type(exc).__name__}: {exc}"}
-        seconds = round(perf_counter() - start, 2)
-        detail = "local file"
-        if remote:
-            log = con.sql(
-                "SELECT request.type, TRY_CAST(response.headers['content-length'] AS BIGINT) "
-                "FROM duckdb_logs_parsed('HTTP')").fetchall()
-            gets = [length for method, length in log if method == "GET"]
-            heads = [length for method, length in log if method == "HEAD" and length is not None]
-            known = sum(length for length in gets if length is not None)
-            partial = " (partial: some lengths unknown)" if None in gets else ""
-            size = f" of a {max(heads):,}-byte file" if heads else ""
-            detail = f"{len(log)} requests, {known:,} declared GET bytes{partial}{size}"
-        return {"reader": "DuckDB", "result": "pass", "rows": rows, "seconds": seconds, "detail": detail}
+        with duckdb.connect() as con:
+            if remote:
+                con.sql("SET http_timeout = 15; SET http_retries = 1")
+                con.sql("CALL enable_logging('HTTP')")
+            start = perf_counter()
+            try:
+                rows = con.read_parquet(source).aggregate("count(*)").fetchall()[0][0]
+            except Exception as exc:
+                return {"reader": "DuckDB", "result": "fail", "rows": None,
+                        "seconds": round(perf_counter() - start, 2), "detail": f"{type(exc).__name__}: {exc}"}
+            seconds = round(perf_counter() - start, 2)
+            detail = "local file"
+            if remote:
+                log = con.sql(
+                    "SELECT request.type, TRY_CAST(response.headers['content-length'] AS BIGINT) "
+                    "FROM duckdb_logs_parsed('HTTP')").fetchall()
+                gets = [length for method, length in log if method == "GET"]
+                heads = [length for method, length in log if method == "HEAD" and length is not None]
+                known = sum(length for length in gets if length is not None)
+                partial = " (partial: some lengths unknown)" if None in gets else ""
+                size = f" of a {max(heads):,}-byte file" if heads else ""
+                detail = f"{len(log)} requests, {known:,} declared GET bytes{partial}{size}"
+            return {"reader": "DuckDB", "result": "pass", "rows": rows, "seconds": seconds, "detail": detail}
 
     def _polars_check():
         start = perf_counter()
+        options = {"timeout": "15s", "connect_timeout": "10s", "max_retries": 1} if remote else None
         try:
-            rows = pl.scan_parquet(source).select(pl.len()).collect().item()
+            rows = pl.scan_parquet(source, storage_options=options).select(pl.len()).collect().item()
         except Exception as exc:
             return {"reader": "Polars", "result": "fail", "rows": None,
                     "seconds": round(perf_counter() - start, 2), "detail": f"{type(exc).__name__}: {exc}"}

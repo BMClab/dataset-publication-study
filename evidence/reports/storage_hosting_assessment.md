@@ -202,6 +202,8 @@ multimodal fidelity, final layout efficiency, latency, concurrency or uptime. Th
 covers the selected output; the whole-file checksum advertised by Zenodo was not verified through
 a complete download. No timed performance conclusions are drawn while the main benchmark runs.
 
+*Note, 6 December 2026:* The subsequent expanded check ([`zenodo_access_tests.md`](zenodo_access_tests.md#parquet-reader-configurations) and [`zenodo_polars_socket_probe.json`](../observations/zenodo_polars_socket_probe.json)) verified the whole-file MD5 checksum advertised by Zenodo (`whole_file_checksum_verified: true`).
+
 ### Synthetic S3 backend check
 
 The independent read-only S3 subset server (`s3_range_server.py`, historical source) wraps the existing
@@ -225,7 +227,7 @@ Exceptional later corrections are also possible. Thus “published DOI means byt
 is too strong. Use a version-specific record/DOI and a published cryptographic file manifest, and
 verify checksums when obtaining an offline copy.
 [Versioning](https://help.zenodo.org/docs/deposit/manage-versions/),
-[post-publication corrections](https://help.zenodo.org/docs/deposit/manage-files/#modify-files-after-publication).
+[post-publication corrections](https://help.zenodo.org/docs/deposit/manage-files/#modify).
 
 | Product or transition | Reproducibility and scientific-fidelity implications |
 | --- | --- |
@@ -234,7 +236,7 @@ verify checksums when obtaining an offline copy.
 | Parquet → Polars → Parquet | Polars can write Parquet and explicitly attach file metadata; current native metadata-writing options are marked experimental. Test preservation of field units/descriptions and exact Arrow types rather than assuming a DataFrame round trip preserves the source schema. [Writer](https://docs.pola.rs/api/python/stable/reference/api/polars.DataFrame.write_parquet.html) |
 | Native DuckDB → Arrow/Parquet | Pin the engine and explicit storage compatibility target. Newer readers provide backward compatibility; older-reader forward compatibility is best effort. SQL `COPY` can export Parquet, but table values alone are not a scientific metadata contract: persist/reapply the PPDS dictionary and validate exported schema/field metadata. [Compatibility](https://duckdb.org/docs/2.0/internals/storage), [export](https://duckdb.org/docs/2.0/sql/statements/copy) |
 | Lance/LanceDB → Arrow/Parquet | Pin the client, table snapshot and explicit data-file version. `stable` depends on the installed release; `next` and current format 2.3 are unstable. Stable formats also have documented pattern-specific encoder compatibility caveats. [File-version contract](https://lance.org/format/file/versioning/) |
-| Lance Blob v2 → ordinary binary export | A descriptor, lazy blob handle and materialized payload are different results. Exporting descriptors does not preserve the original STL bytes in a self-contained ordinary Parquet file. Select/fetch payload bytes explicitly and hash them. The Embedded docs distinguish `blob_mode` outputs and version-dependent restrictions. [Embedded blob reads](https://docs.lancedb.com/oss/v0-41-0/management/table#read-bytes-in-query-results), [Lance Blob API](https://lance.org/guide/blob/) |
+| Lance Blob v2 → ordinary binary export | A descriptor, lazy blob handle and materialized payload are different results. Exporting descriptors does not preserve the original STL bytes in a self-contained ordinary Parquet file. Select/fetch payload bytes explicitly and hash them. The Embedded docs distinguish `blob_mode` outputs and version-dependent restrictions. [Embedded blob reads](https://docs.lancedb.com/oss/v0-41-0/management/table#multimodal-blob-query-results), [Lance Blob API](https://lance.org/guide/blob/) |
 | HDF5/Zarr arrays → Arrow/Parquet | Retain dimension order, shape, dtype, zero/null/fill semantics, measurement type, coordinate system, units and trial/subject identifiers explicitly. Array chunks/attributes do not automatically define a canonical tabular mapping. The prototypes' JSON index metadata are not proof of a full original-table schema round trip. [Dataset semantics](https://docs.h5py.org/en/stable/high/dataset.html), [PPDS verification scope](storage_benchmark.md#scope-and-correctness) |
 
 For offline reproducibility, retain the entire dependency lock and Python/runtime version,
@@ -283,7 +285,7 @@ additional compatibility surfaces, even when the outer file format remains reada
 
 Reproducible probe code (`reliability_probes.py`, historical source) and
 [raw results](../observations/reader_reliability.json) cover **eight synthetic rows** in a 2,898-byte
-Parquet fixture, using the six package versions above. Every route reads that source and exports
+Parquet fixture, using the six tabular/object-store package versions above (`pyarrow`, `duckdb`, `polars`, `pandas`, `pylance` and `lancedb`; `h5py` and `zarr` are also listed in the availability table above). Every route reads that source and exports
 Parquet; Lance and LanceDB first persist a file-format-2.2 snapshot, then export through Arrow.
 The fixture includes nullable `uint16` with distinct zero/null, finite float32/float64 boundary
 values and signed zero, arbitrary binary bytes including invalid UTF-8 and empty/null payloads,
@@ -313,8 +315,6 @@ through DuckDB. Deleting one referenced Lance data file from guarded temporary c
 there was no silent success in those six cases, and the pristine Parquet fixture's hash remained
 unchanged. These checks do not cover every PPDS type, silent corruption of otherwise valid data,
 Blob v2 descriptors, concurrent writes, hardware failure, recovery or comparative failure rates.
-
-
 
 ## Questions that still need empirical answers
 

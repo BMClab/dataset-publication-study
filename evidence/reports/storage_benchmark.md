@@ -287,7 +287,7 @@ Diagnostics (`scan_diagnostics.json`, historical source) show a sequential scan 
 pushed down, and one Zstd BLOB segment covering all 190 scans with 890 additional storage blocks.
 The large transfer is consistent with that coarse scan/storage granularity; this is an inference
 from the plans and counters, rather than proof that every DuckDB BLOB representation behaves this
-way. A single diagnostic run with `SET storage_block_prefetch='NEVER'` still transferred 234.89 MB.
+way. A single diagnostic run with `SET storage_block_prefetch='NEVER'` still transferred 234.89 MB (from historical source; raw log not archived here).
 Adding `CREATE INDEX scans_subject ON scans(subject)` to a separate copy retained a sequential
 scan for the original two-filter query and transferred 235.42 MB. A subject-only predicate used
 the index, but that was a different query and was not included in the repeated comparison.

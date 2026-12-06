@@ -12,7 +12,7 @@ These are feasibility and integrity tests. The files have different scientific c
 compression and layouts; their times and transfer fractions do **not** rank format performance.
 The controlled PPDS measurements remain in the [storage](storage_benchmark.md) and
 [reader](reader_benchmark.md) reports. Small public fixtures below 10 MB verify protocol access,
-not the target size range or the final PPDS package.
+not the target size range or the final PPDS package. *(Note, 6 December 2026: three of the public fixtures below exceed 10 MB—the 21.0 MB DuckDB database, the 16.9 MB Zarr ZIP and the 115.8 MB Lance ZIP—while the Parquet, HDF5 and SQLite fixtures are below 10 MB.)*
 
 ## Results
 

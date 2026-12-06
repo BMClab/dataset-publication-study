@@ -182,7 +182,7 @@ figures cannot attribute that delay solely to the storage format. Reused scans s
 | lance_arrow_export | uint16 | True | True | True | True |
 | lancedb_arrow_export | uint16 | True | True | True | True |
 
-All six damaged-input fixtures raised errors. These are tested behaviors, not a
+All six damaged-input probes (over two damaged fixtures: truncated Parquet in four readers, missing Lance data in two) raised errors. These are tested behaviors, not a
 long-term reliability score. A data reader must preserve the scientific schema explicitly.
 
 **Evidence totals:** 985 timed first accesses plus 34 separately sampled profiling accesses matched the reference, with zero unexpected failures. Eight additional generic-HTTP Lance attempts failed with the expected unsupported-provider error.
@@ -369,7 +369,7 @@ schema/field metadata. Its [results](../observations/reader_reliability.json) se
 contracts. Different integer-null and binary-width mappings are not automatically data corruption.
 Explicitly reapplying a known scientific schema after checking values restores the fixture contract
 in all tested routes. The same suite exercises truncated Parquet and missing Lance data files.
-Observed error handling on six damaged-input fixtures is not a statistical reliability study.
+Observed error handling on six damaged-input probes (over two damaged fixtures) is not a statistical reliability study.
 
 These tests do not prove crash recovery, years of backward compatibility, resistance to every
 corruption mode, simultaneous-writer behavior or installation on every OS. The source and binary

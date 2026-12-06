@@ -55,29 +55,29 @@
       "file": "evidence/reports/storage_benchmark.md",
       "source": "benchmarks/results/storage_benchmark.md",
       "source_sha256": "d4f4127f4e712275823b8f5da4e55aff780e98f3d867c1e90f8373115d7649c5",
-      "sha256": "42d8caa70a1d28cd7719eba65db5d75b7c0cbaa94d946961ab15221d6313ccae",
-      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable"
+      "sha256": "ffe4fc4a7ccd432d3687691b9e1d43e37d39fb428c53fd812b3f8b3868575a6b",
+      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; marked the unarchived 234.89 MB prefetch diagnostic as from historical source on 6 December 2026"
     },
     {
       "file": "evidence/reports/reader_benchmark.md",
       "source": "benchmarks/results/reader_benchmark.md",
       "source_sha256": "d1f888672c500ffe3709243295891e08552cebb2f467d85ea609167d22e5e048",
-      "sha256": "b04bee892f7e92d0ad14ddee8f071a11d9dcb9542840a399760e080af01bcace",
-      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable"
+      "sha256": "7d8b583071b0c516670c882c6046714310e3c964451df957382225f5903c44c1",
+      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; clarified six damaged-input probes over two damaged fixtures on 6 December 2026"
     },
     {
       "file": "evidence/reports/zenodo_access_tests.md",
       "source": "benchmarks/results/zenodo_access_tests.md",
       "source_sha256": "818f29e07c3d601015ffbc8b5b95680e36edbd9b21509292c638df0816967bfc",
-      "sha256": "3f4785403f354e36fbb491cfc19c4fa568736f7f12f2a41ca4ca4412557eabc8",
-      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable"
+      "sha256": "9617097d257e1b086afa856e8dadcf09de9b8c7fc181accfac35e0749e156f81",
+      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; added a 6 December 2026 note clarifying which public fixtures exceed 10 MB"
     },
     {
       "file": "evidence/reports/lab_format_benchmark.md",
       "source": "benchmarks/results/lab_format_benchmark.md",
       "source_sha256": "e768e8c2cf3a3320376c11f7dc6f0c0724193d7b59bb9e19b47748a45a341532",
-      "sha256": "1bb85b733b6930b8290d87797a8fad0270980d0f7b8f9955757d9ea83ad97f74",
-      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; added a dated correction note on 6 December 2026 about Polars direct reads from Zenodo"
+      "sha256": "d6c3661d3d7bf4c7766bbb737b6ed8e28e91dd1625200a851d0c1492631dec91",
+      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; added a dated correction note on 6 December 2026 about Polars direct reads from Zenodo; added 6 December 2026 notes on compact-Vortex table counts and the completed public release check, and fixed a link separator"
     },
     {
       "file": "evidence/reports/lab_formats_zenodo_ppds.md",
@@ -97,22 +97,22 @@
       "file": "evidence/reports/lab_formats_peer_review.md",
       "source": "benchmarks/results/lab_formats_peer_review.md",
       "source_sha256": "f4f41a73c88274c486cad1fd8fc8db9b48ed286c13f945c04ca32b87c90cb472",
-      "sha256": "dd6baf5ec68c9f13556cbe646cb6dc4efeebcb36725b0e1ddc4af82f21fded16",
-      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable"
+      "sha256": "207d4cef43b413e69b6441b983b9c0f55a21130684c328ab7d9fea2910d67fbd",
+      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; added a 6 December 2026 correction note clarifying the 192-process workload count, superseded Zenodo statements and model labels"
     },
     {
       "file": "evidence/reports/storage_hosting_assessment.md",
       "source": "benchmarks/results/storage_hosting_assessment.md",
       "source_sha256": "ee9b1b1d47a884889a85eb921993f441990b9e35140b846f852abe75d18088b9",
-      "sha256": "8377a0a59586f0fec6f60f7c84ba632f336e70cd75efeefcd17e9dc964aa4f77",
-      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable"
+      "sha256": "1fe9b3b920ca6c0a5df67254be55108c360cdd6eae1362403f8b9b9db0f1a1d0",
+      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; added 6 December 2026 notes on whole-file checksum verification and package counts, updated two moved external anchors, and removed extra blank lines"
     },
     {
       "file": "evidence/reports/storage_format_discussion.md",
       "source": "benchmarks/storage_format_discussion.md",
       "source_sha256": "210c8b2245ad1abc54933168d94ff1fc9ef6321d4843e0ebf94769129a8d77b0",
-      "sha256": "a1ff9219b443d808e5fd7e090058844bf8d7d9f766c88c8a300914dda3f5883f",
-      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable"
+      "sha256": "3f43e590e00eb3b37ac709d7c29d09309e13a585c784e3f8264f04c4b78e9def",
+      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; added a 6 December 2026 correction note distinguishing the 13 November (405,434 B) and 21 November (323,344 B) Zenodo Parquet byte counts"
     },
     {
       "file": "evidence/reports/reader_benchmark_plan.md",
@@ -125,15 +125,15 @@
       "file": "case-studies/ppds/selection-record.md",
       "source": "framework/docs/data_format_and_reader_selection.md",
       "source_sha256": "9e0638d17c6e3487df390bb482c69b6f61b9ce5542882aed8bf79ce93836059d",
-      "sha256": "d0d58641223b166bd983209c41b1e671d0ee2cdc66223eb01dcb3c5f7e40c6a6",
-      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; added notes on a check of the public dataset v1.0.0 without credentials on 26 November 2026; linked the public release check observation"
+      "sha256": "6bd8b83a85d87e72be56d24f437fa8d5a34b646d9c70e0fb91d29511df2abca8",
+      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; added notes on a check of the public dataset v1.0.0 without credentials on 26 November 2026; linked the public release check observation; clarified damaged-input probe counts, legacy column naming, benchmark SQL digest column order, and fixed a link separator on 6 December 2026"
     },
     {
       "file": "case-studies/ppds/polars-vs-duckdb.md",
       "source": "framework/docs/polars_vs_duckdb.md",
       "source_sha256": "03793d8b80e4145bc965230be9efdc2c23fb72c6b9de575541a9500983ddd146",
-      "sha256": "7b2af400a14b52f70eb20e48331ac726a2482d406ee83f9f7ac96d6b338af574",
-      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; corrected the Polars direct-read statements with a check of the public dataset v1.0.0 on 26 November 2026; linked the public release check observation"
+      "sha256": "46a685276f4977cf82c8c3e4eed6513004d191f9047f650b75a35cf024e5c3d7",
+      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; corrected the Polars direct-read statements with a check of the public dataset v1.0.0 on 26 November 2026; linked the public release check observation; noted pyarrow requirement for DuckDB .pl(), noted the fourth Plotly benchmark query, updated DuckDB doc links, and fixed a link separator on 6 December 2026"
     },
     {
       "file": "evidence/observations/lab_formats_pandas_dtypes.json",

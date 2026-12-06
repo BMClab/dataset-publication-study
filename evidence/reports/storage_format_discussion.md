@@ -28,6 +28,8 @@ a transfer below file size on this fixture. The previous PPDS benchmark favored
 Polars for several local workloads. [Public Zenodo fixture](https://zenodo.org/records/19115351),
 [reader and transfer results](zenodo_access_tests.md) and [local PPDS timings](reader_benchmark.md).
 
+*Correction, 6 December 2026:* `405,434` bytes is the 13 November DuckDB 2.0.0 observation ([`zenodo_parquet_matrix.json`](../observations/zenodo_parquet_matrix.json)). In the 21 November repeat ([`lab_formats_hosted.json`](../observations/lab_formats_hosted.json)), DuckDB 2.0.1 logged 323,344 declared GET-body bytes over 7 requests, and `pandas_fsspec_known_size` recorded the 364,240-byte read across two HTTP 206 responses.
+
 Native DuckDB is the proven single-file alternative, including selective remote
 attachment. HDF5 is a credible pressure-array alternative when rectangular
 frame or sensor slices dominate. A complete Lance table query directly from

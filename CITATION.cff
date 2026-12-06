@@ -4,8 +4,8 @@ title: "Choosing how to publish a research dataset: evidence from PPDS"
 abstract: "A guide, toolkit decision standard and worksheet for choosing file formats, readers and access software when publishing a research dataset that must work from a public repository and from a local download. The plantar pressure dataset (PPDS) serves as a worked case, with its benchmark evidence archived."
 authors:
   - name: BMClab
-version: 0.1.0
-date-released: 2026-11-25
+version: 0.2.0
+date-released: 2026-12-06
 doi: 10.5281/zenodo.24546052
 identifiers:
   - type: doi

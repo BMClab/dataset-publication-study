@@ -76,8 +76,8 @@
       "file": "evidence/reports/lab_format_benchmark.md",
       "source": "benchmarks/results/lab_format_benchmark.md",
       "source_sha256": "e768e8c2cf3a3320376c11f7dc6f0c0724193d7b59bb9e19b47748a45a341532",
-      "sha256": "433a42143e72729b8eb64fe658c2816a8468d1a459ce72e655533bfcb0066cdd",
-      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable"
+      "sha256": "1bb85b733b6930b8290d87797a8fad0270980d0f7b8f9955757d9ea83ad97f74",
+      "adaptation": "Archived text with relinked references, historical-source labels, and local/draft reproduction instructions removed where applicable; added a dated correction note on 6 December 2026 about Polars direct reads from Zenodo"
     },
     {
       "file": "evidence/reports/lab_formats_zenodo_ppds.md",

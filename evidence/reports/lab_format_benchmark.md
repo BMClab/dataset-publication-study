@@ -4,6 +4,8 @@
 
 **PPDS benchmark, 21 November 2026.** For a lab adopting one public format and one primary query toolkit, we recommend **Parquet with DuckDB SQL**. The same SQL joins participant, trial and measurement files in Python and in a marimo notebook. Polars also reads the published Parquet files directly. Native DuckDB is a practical single-file alternative. The production Zenodo tests demonstrated selective reads on public Parquet and DuckDB fixtures. The initial PPDS timing comparisons used local files and loopback HTTPS. Production measurements on a restricted PPDS draft are reported separately. [Zenodo PPDS measurements](lab_formats_zenodo_ppds.md) [Independent recommendations and review](lab_formats_peer_review.md)
 
+**Correction, 6 December 2026.** The statement that Polars reads the published Parquet files directly holds for local files, loopback HTTPS and the counting relay used on the Zenodo draft, which bounded oversized suffix range requests. It does not hold for direct reads from Zenodo. Polars met an invalid response to its suffix range request on the small participant table of the restricted draft. On 26 November 2026 (UTC), Polars 2.1.0 could not open the 54,111-byte trials file of the public dataset v1.0.0, because Zenodo answered that request with an invalid starting offset. DuckDB 2.0.1 read the same file. [Public release check](../observations/public_release_check.json)
+
 The [consolidated format and toolkit decision](../../case-studies/ppds/selection-record.md) traces the initial candidates through the selection of Parquet and DuckDB. The [Polars and DuckDB comparison](../../case-studies/ppds/polars-vs-duckdb.md) covers Python query styles, cross-language reach, marimo and independent timings on weather data.
 
 ## What was compared
